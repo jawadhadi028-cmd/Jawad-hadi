@@ -58,13 +58,31 @@ const skillCategories = [
   { title: "Productivity & languages", icon: Map, skills: ["Microsoft Excel · expert", "Microsoft Word · expert", "Microsoft PowerPoint · expert", "English · fluent", "Urdu · native", "Balti · expert"] },
 ] as const;
 
-type Project = { number: string; title: string; category: string; description: string; tools: string[]; img: string };
+type Project = {
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  tools: string[];
+  img: string;
+  href?: string;
+};
 
 const projects: Project[] = [
   { number: "01", title: "BCDF Resource Center — Revit 3D Model", category: "BIM & Architectural Modeling", img: "/assets/revit-bcdf-model.jpg", description: "Prepared comprehensive architectural and structural 3D models in Autodesk Revit for the BCDF Resource Center first-floor construction project. Focused on spatial coordination, precise layouts, and functional flow.", tools: ["Autodesk Revit", "BIM", "AutoCAD"] },
   { number: "02", title: "5-Marla Residential House Design", category: "CAD & Architectural Planning", img: "/assets/5-marla-house-plan.jpg", description: "Designed 2D working floor plans, elevations, and detailed technical submission drawings adhering to local zoning regulations and structural design constraints.", tools: ["AutoCAD", "Drafting"] },
   { number: "03", title: "Scan-to-BIM Attic & Truss Modeling", category: "Advanced BIM", img: "/assets/scan-to-bim-attic.jpg", description: "Linked laser point cloud scan data into Autodesk Revit to reconstruct accurate 3D structural models of complex roof attics, rafters, and timber trusses.", tools: ["Revit", "Point Cloud", "Scan-to-BIM"] },
   { number: "04", title: "Skardu District GIS Road Spatial Analysis", category: "GIS & Infrastructure", img: "/assets/skardu-gis-roads.jpg", description: "Processed spatial road networks for District Skardu using ArcMap. Executed georeferencing, attribute table management, and calculated segment lengths.", tools: ["ArcMap", "GIS", "Python Scripts"] },
+  {
+    number: "05",
+    title: "Contemporary Multi-Storey Commercial Building",
+    category: "Architectural BIM Modelling & 3D Visualization",
+    img: "/assets/contemporary-commercial-building-front.jpeg",
+    description:
+      "Architectural BIM model and 3D visualization of a contemporary multi-storey commercial building, created in Autodesk Revit.",
+    tools: ["Autodesk Revit"],
+    href: "/projects/contemporary-multi-storey-commercial-building",
+  },
 ];
 
 type Cert = { title: string; by: string; img: string };
@@ -354,6 +372,14 @@ function Index() {
                 <div className="flex items-start gap-4"><span className="font-display text-3xl text-primary/35">{project.number}</span><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{project.category}</p><h3 className="mt-2 text-2xl">{project.title}</h3></div></div>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{project.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">{project.tools.map((tool) => <span key={tool} className="rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">{tool}</span>)}</div>
+                {project.href && (
+                  <a
+                    href={project.href}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:gap-3"
+                  >
+                    View project details <ArrowRight size={16} />
+                  </a>
+                )}
               </div>
             </article>
           ))}

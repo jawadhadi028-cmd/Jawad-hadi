@@ -10,33 +10,45 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsContemporaryMultiStoreyCommercialBuildingRouteImport } from './routes/projects/contemporary-multi-storey-commercial-building'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsContemporaryMultiStoreyCommercialBuildingRoute =
+  ProjectsContemporaryMultiStoreyCommercialBuildingRouteImport.update({
+    id: '/projects/contemporary-multi-storey-commercial-building',
+    path: '/projects/contemporary-multi-storey-commercial-building',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/projects/contemporary-multi-storey-commercial-building': typeof ProjectsContemporaryMultiStoreyCommercialBuildingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/projects/contemporary-multi-storey-commercial-building': typeof ProjectsContemporaryMultiStoreyCommercialBuildingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/projects/contemporary-multi-storey-commercial-building': typeof ProjectsContemporaryMultiStoreyCommercialBuildingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/projects/contemporary-multi-storey-commercial-building'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/projects/contemporary-multi-storey-commercial-building'
+  id:
+    '__root__' | '/' | '/projects/contemporary-multi-storey-commercial-building'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProjectsContemporaryMultiStoreyCommercialBuildingRoute: typeof ProjectsContemporaryMultiStoreyCommercialBuildingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +60,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/contemporary-multi-storey-commercial-building': {
+      id: '/projects/contemporary-multi-storey-commercial-building'
+      path: '/projects/contemporary-multi-storey-commercial-building'
+      fullPath: '/projects/contemporary-multi-storey-commercial-building'
+      preLoaderRoute: typeof ProjectsContemporaryMultiStoreyCommercialBuildingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProjectsContemporaryMultiStoreyCommercialBuildingRoute:
+    ProjectsContemporaryMultiStoreyCommercialBuildingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
