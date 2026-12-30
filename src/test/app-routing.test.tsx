@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the contemporary commercial building project detail page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/projects/contemporary-multi-storey-commercial-building");
+
+    expect(matches.at(-1)?.routeId).toBe("/projects/contemporary-multi-storey-commercial-building");
+  });
 });
